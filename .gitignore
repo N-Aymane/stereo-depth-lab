@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.scratch/
+*.tsbuildinfo
+
+public/runtime/
+.vercel/
+.env*
+!.env.example
