@@ -36,5 +36,6 @@ The CPU trainer uses weighted masked L1 loss and AdamW. It evaluates the held-ou
 - [Training history, validation metrics, split and ONNX hash](../public/models/disparity-refiner-report.json)
 - [Saved PyTorch checkpoint](disparity-refiner.pt)
 - [ONNX model](../public/models/disparity-refiner.onnx)
+- [Final held-out production browser evaluation](deployed-browser-test.json) (disparity and depth errors, object distances and inference timing)
 
 The app uses the ONNX checkpoint and leaves the original StereoSGBM map and StereoBM comparison accessible. It includes a simple hole-filling baseline, region-specific disparity and depth errors, a visualization of inferred pixels, and browser inference timing. The model's usefulness must be judged from these recorded comparisons; coverage of filled pixels does not establish their accuracy.
