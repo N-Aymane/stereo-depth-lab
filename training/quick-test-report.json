@@ -1,0 +1,562 @@
+{
+  "model": "Residual U-Net",
+  "parameters": 23553,
+  "training_device": "CPU",
+  "seed": 23,
+  "epochs": 6,
+  "best_epoch": 1,
+  "steps_per_epoch": 45,
+  "batch_size": 8,
+  "patch_size": 80,
+  "train_scenes": [
+    "Adirondack",
+    "Pipes",
+    "Playroom",
+    "Recycle"
+  ],
+  "validation_scenes": [
+    "Jadeplant",
+    "Shelves"
+  ],
+  "holdout_scenes": [
+    "Motorcycle",
+    "MotorcycleE",
+    "Piano",
+    "PianoL"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_masked_l1": 0.05072195157408714,
+      "validation_bad3": 0.3168235505282429,
+      "validation_mae_px": 13.06535518169403
+    },
+    {
+      "epoch": 2,
+      "train_masked_l1": 0.0467210055846307,
+      "validation_bad3": 0.31874080422878365,
+      "validation_mae_px": 12.959370255470276
+    },
+    {
+      "epoch": 3,
+      "train_masked_l1": 0.046134724571473065,
+      "validation_bad3": 0.3174555328617072,
+      "validation_mae_px": 12.973557233810425
+    },
+    {
+      "epoch": 4,
+      "train_masked_l1": 0.04902343679633406,
+      "validation_bad3": 0.31918697425062625,
+      "validation_mae_px": 12.868332624435425
+    },
+    {
+      "epoch": 5,
+      "train_masked_l1": 0.05263362332350678,
+      "validation_bad3": 0.31963016462214394,
+      "validation_mae_px": 12.731779932975769
+    },
+    {
+      "epoch": 6,
+      "train_masked_l1": 0.050567564492424326,
+      "validation_bad3": 0.33738230926756735,
+      "validation_mae_px": 12.166353821754456
+    }
+  ],
+  "initial_validation": {
+    "Jadeplant": {
+      "sgbm": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 381061,
+        "mae_px": 6.082198619842529,
+        "rmse_px": 21.6346435546875,
+        "coverage": 0.5569813229185242,
+        "bad3": 0.505478298745604,
+        "depth_mae_m": 0.03954148665070534,
+        "depth_rmse_m": 0.1469048112630844,
+        "depth_evaluated_pixels": 381061,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 684154,
+        "mae_px": 22.847118377685547,
+        "rmse_px": 44.33185577392578,
+        "coverage": 1.0,
+        "bad3": 0.3989101868877475,
+        "depth_mae_m": 0.16080251336097717,
+        "depth_rmse_m": 0.3190392851829529,
+        "depth_evaluated_pixels": 684154,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 303093,
+          "mae_px": 43.924652099609375,
+          "rmse_px": 62.0300407409668,
+          "coverage": 1.0,
+          "bad3": 0.7594500697805624,
+          "depth_mae_m": 0.3132569491863251,
+          "depth_rmse_m": 0.4501369297504425,
+          "depth_evaluated_pixels": 303093
+        }
+      },
+      "refined": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 684154,
+        "mae_px": 22.847118377685547,
+        "rmse_px": 44.33185577392578,
+        "coverage": 1.0,
+        "bad3": 0.3989101868877475,
+        "depth_mae_m": 0.16080251336097717,
+        "depth_rmse_m": 0.3190392851829529,
+        "depth_evaluated_pixels": 684154,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 303093,
+          "mae_px": 43.924652099609375,
+          "rmse_px": 62.0300407409668,
+          "coverage": 1.0,
+          "bad3": 0.7594500697805624,
+          "depth_mae_m": 0.3132569491863251,
+          "depth_rmse_m": 0.4501369297504425,
+          "depth_evaluated_pixels": 303093
+        }
+      }
+    },
+    "Shelves": {
+      "sgbm": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 430012,
+        "mae_px": 2.1705851554870605,
+        "rmse_px": 5.772465705871582,
+        "coverage": 0.7711739630241371,
+        "bad3": 0.354364274480055,
+        "depth_mae_m": 0.07008551806211472,
+        "depth_rmse_m": 0.20200267434120178,
+        "depth_evaluated_pixels": 430012,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 557607,
+        "mae_px": 3.2387423515319824,
+        "rmse_px": 7.386266708374023,
+        "coverage": 1.0,
+        "bad3": 0.23518894131529913,
+        "depth_mae_m": 0.10611659288406372,
+        "depth_rmse_m": 0.25357329845428467,
+        "depth_evaluated_pixels": 557607,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 127595,
+          "mae_px": 6.838573932647705,
+          "rmse_px": 11.230478286743164,
+          "coverage": 1.0,
+          "bad3": 0.4791880559583056,
+          "depth_mae_m": 0.22754597663879395,
+          "depth_rmse_m": 0.37878531217575073,
+          "depth_evaluated_pixels": 127595
+        }
+      },
+      "refined": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 557607,
+        "mae_px": 3.2387423515319824,
+        "rmse_px": 7.386266708374023,
+        "coverage": 1.0,
+        "bad3": 0.23518894131529913,
+        "depth_mae_m": 0.10611659288406372,
+        "depth_rmse_m": 0.25357329845428467,
+        "depth_evaluated_pixels": 557607,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 127595,
+          "mae_px": 6.838573932647705,
+          "rmse_px": 11.230478286743164,
+          "coverage": 1.0,
+          "bad3": 0.4791880559583056,
+          "depth_mae_m": 0.22754597663879395,
+          "depth_rmse_m": 0.37878531217575073,
+          "depth_evaluated_pixels": 127595
+        }
+      }
+    }
+  },
+  "validation": {
+    "Jadeplant": {
+      "sgbm": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 381061,
+        "mae_px": 6.082198619842529,
+        "rmse_px": 21.6346435546875,
+        "coverage": 0.5569813229185242,
+        "bad3": 0.505478298745604,
+        "depth_mae_m": 0.03954148665070534,
+        "depth_rmse_m": 0.1469048112630844,
+        "depth_evaluated_pixels": 381061,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 684154,
+        "mae_px": 22.847118377685547,
+        "rmse_px": 44.33185577392578,
+        "coverage": 1.0,
+        "bad3": 0.3989101868877475,
+        "depth_mae_m": 0.16080251336097717,
+        "depth_rmse_m": 0.3190392851829529,
+        "depth_evaluated_pixels": 684154,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 303093,
+          "mae_px": 43.924652099609375,
+          "rmse_px": 62.0300407409668,
+          "coverage": 1.0,
+          "bad3": 0.7594500697805624,
+          "depth_mae_m": 0.3132569491863251,
+          "depth_rmse_m": 0.4501369297504425,
+          "depth_evaluated_pixels": 303093
+        }
+      },
+      "refined": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 684154,
+        "mae_px": 22.882280349731445,
+        "rmse_px": 44.39902877807617,
+        "coverage": 1.0,
+        "bad3": 0.3980492696088892,
+        "depth_mae_m": 0.16098947823047638,
+        "depth_rmse_m": 0.3194141387939453,
+        "depth_evaluated_pixels": 684154,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.085948944091797,
+          "rmse_px": 21.64056968688965,
+          "coverage": 1.0,
+          "bad3": 0.11207129567182157,
+          "depth_mae_m": 0.03957771882414818,
+          "depth_rmse_m": 0.14693322777748108,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 303093,
+          "mae_px": 43.999332427978516,
+          "rmse_px": 62.13579177856445,
+          "coverage": 1.0,
+          "bad3": 0.7575925541005566,
+          "depth_mae_m": 0.3136332035064697,
+          "depth_rmse_m": 0.45072486996650696,
+          "depth_evaluated_pixels": 303093
+        }
+      }
+    },
+    "Shelves": {
+      "sgbm": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 430012,
+        "mae_px": 2.1705851554870605,
+        "rmse_px": 5.772465705871582,
+        "coverage": 0.7711739630241371,
+        "bad3": 0.354364274480055,
+        "depth_mae_m": 0.07008551806211472,
+        "depth_rmse_m": 0.20200267434120178,
+        "depth_evaluated_pixels": 430012,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 557607,
+        "mae_px": 3.2387423515319824,
+        "rmse_px": 7.386266708374023,
+        "coverage": 1.0,
+        "bad3": 0.23518894131529913,
+        "depth_mae_m": 0.10611659288406372,
+        "depth_rmse_m": 0.25357329845428467,
+        "depth_evaluated_pixels": 557607,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 127595,
+          "mae_px": 6.838573932647705,
+          "rmse_px": 11.230478286743164,
+          "coverage": 1.0,
+          "bad3": 0.4791880559583056,
+          "depth_mae_m": 0.22754597663879395,
+          "depth_rmse_m": 0.37878531217575073,
+          "depth_evaluated_pixels": 127595
+        }
+      },
+      "refined": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 557607,
+        "mae_px": 3.248430013656616,
+        "rmse_px": 7.394396781921387,
+        "coverage": 1.0,
+        "bad3": 0.2355978314475966,
+        "depth_mae_m": 0.10639987885951996,
+        "depth_rmse_m": 0.2536586821079254,
+        "depth_evaluated_pixels": 557607,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1748340129852295,
+          "rmse_px": 5.774355411529541,
+          "coverage": 1.0,
+          "bad3": 0.16292568579481503,
+          "depth_mae_m": 0.07020242512226105,
+          "depth_rmse_m": 0.20201122760772705,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 127595,
+          "mae_px": 6.866591453552246,
+          "rmse_px": 11.250565528869629,
+          "coverage": 1.0,
+          "bad3": 0.4805125592695639,
+          "depth_mae_m": 0.2283899486064911,
+          "depth_rmse_m": 0.3790198564529419,
+          "depth_evaluated_pixels": 127595
+        }
+      }
+    }
+  },
+  "split_manifest": {
+    "source": "Middlebury 2014 subset, MiddEval3 half resolution",
+    "run": "quick",
+    "scenes": [
+      {
+        "scene": "Adirondack",
+        "split": "train",
+        "left": "Adirondack/im0.png",
+        "right": "Adirondack/im1.png",
+        "calibration": "Adirondack/calib.txt",
+        "ground_truth": "Adirondack/disp0GT.pfm"
+      },
+      {
+        "scene": "Jadeplant",
+        "split": "validation",
+        "left": "Jadeplant/im0.png",
+        "right": "Jadeplant/im1.png",
+        "calibration": "Jadeplant/calib.txt",
+        "ground_truth": "Jadeplant/disp0GT.pfm"
+      },
+      {
+        "scene": "Pipes",
+        "split": "train",
+        "left": "Pipes/im0.png",
+        "right": "Pipes/im1.png",
+        "calibration": "Pipes/calib.txt",
+        "ground_truth": "Pipes/disp0GT.pfm"
+      },
+      {
+        "scene": "Playroom",
+        "split": "train",
+        "left": "Playroom/im0.png",
+        "right": "Playroom/im1.png",
+        "calibration": "Playroom/calib.txt",
+        "ground_truth": "Playroom/disp0GT.pfm"
+      },
+      {
+        "scene": "Recycle",
+        "split": "train",
+        "left": "Recycle/im0.png",
+        "right": "Recycle/im1.png",
+        "calibration": "Recycle/calib.txt",
+        "ground_truth": "Recycle/disp0GT.pfm"
+      },
+      {
+        "scene": "Shelves",
+        "split": "validation",
+        "left": "Shelves/im0.png",
+        "right": "Shelves/im1.png",
+        "calibration": "Shelves/calib.txt",
+        "ground_truth": "Shelves/disp0GT.pfm"
+      }
+    ],
+    "reserved_test": [
+      "Motorcycle",
+      "MotorcycleE",
+      "Piano",
+      "PianoL"
+    ],
+    "non2014_excluded": [
+      "ArtL",
+      "Teddy"
+    ],
+    "unused": [
+      "Playtable",
+      "PlaytableP",
+      "Vintage"
+    ]
+  },
+  "onnx_sha256": "70941584fba10dba5f47056ab4cf44006a39af7a0b789fded863c63264fad030",
+  "onnx_parity": {
+    "max_absolute_normalized_error": 5.960464477539063e-08,
+    "mean_absolute_normalized_error": 3.789205407778162e-11,
+    "shape": [
+      1,
+      1,
+      724,
+      960
+    ],
+    "passed": true
+  },
+  "settings": {
+    "working_longest_side": 960,
+    "sgbm_block_size": 5,
+    "sgbm_mode": "SGBM_3WAY",
+    "normalization": "disparity/(numDisparities-1)",
+    "loss": "weighted masked L1",
+    "optimizer": "AdamW"
+  }
+}

@@ -32,6 +32,12 @@ Open **Depth** for the interactive point cloud. Drag to rotate or use the Rotate
 
 The benchmark maps are derived from the official Motorcycle-perfect and Piano-perfect `disp0.pfm` files. Their raw pixel disparities are nearest-neighbor sampled at the working-image dimensions and scaled by the horizontal resize factor. Invalid values are represented by NaN. See [Middlebury disparity format](https://vision.middlebury.edu/stereo/submit3/upload-format.html).
 
+## Learned disparity refinement
+
+Choose **Run trained CNN** in the Disparity stage to run a supervised, residual U-Net on the left image and original StereoSGBM disparity. It estimates missing disparities alongside learned corrections, and reports MAE, RMSE, bad-pixel rate and coverage against the reference when available. Expand **Training evidence** for the recorded epochs and scene split. In Depth and Objects, the Depth source control lets you use either StereoSGBM or the trained CNN. The existing classical results stay accessible.
+
+See [training instructions](training/README.md) for the dataset, reproducible CPU training command, checkpoint, and measured learning history. [The original visualization notebook](notebooks/Middlebury_Visualization.ipynb) and [the API and security description](docs/ARCHITECTURE_API_SECURITY.md) are included. Inference uses the small ONNX model on the device, with no training service required.
+
 ## Verify
 
 ```sh

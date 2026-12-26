@@ -10,11 +10,12 @@ import { parseCalibration, scenes } from "./data"
 
 import type { Calibration, ObjectReading, Stage } from "./data"
 
-import { evaluateDisparity } from "./disparity-evaluation"
+import { evaluateDisparity, stereoReferenceMasks } from "./disparity-evaluation"
 
 import PointCloud from "./point-cloud"
 
-
+import TrainingEvidence from "./training-evidence"
+import { imageAccept, validateImageUpload, validateDecodedDimensions, readCalibrationUpload } from "./upload-validation"
 
 type Pair = {
 
@@ -28,11 +29,13 @@ type Stereo = {
 
   disparity: Float32Array; depth: Float32Array; coverage: number
 
-  depthCoverage: number; reference: number | null; search: number; elapsedMs: number
+  depthCoverage: number; reference: number | null; search: number; elapsedMs: number; inferenceMs?: number
 
 }
 
 type Point = { x: number; y: number }
+
+type Alignment = { status: "likely-aligned" | "misaligned" | "uncertain"; matches: number; median: number | null; signed: number | null; p90: number | null }
 
 const stages: { id: Stage; name: string }[] = [
 
@@ -101,6 +104,8 @@ async function makePair(name: string, source: string, left: Blob, right: Blob, t
         throw new Error("Select left and right images with matching dimensions.")
 
       }
+
+      validateDecodedDimensions(first.width, first.height)
 
       const { width, height } = workingSize(first.width, first.height)
 
@@ -332,11 +337,19 @@ function Viewport({ image, name, guides, point, objects, onProbe, onProbeKey }: 
 
 }
 
-
-
-function DisparityExperiments({ pair, stereo, bm, onCompare, busy }: {
-
-  pair: Pair; stereo: Stereo; bm: Stereo | null; onCompare: () => void; busy: boolean
+function filledOverlay(pair: Pair, initial: Float32Array, output: Float32Array) {
+  const map = new ImageData(pair.width, pair.height)
+  for (let i = 0; i < initial.length; i++) {
+    const p = 4 * i
+    const inferred = !Number.isFinite(initial[i]) && Number.isFinite(output[i])
+    for (let c = 0; c < 3; c++) map.data[p + c] = inferred ? [254, 204, 83][c] : pair.left.data[p + c] * 0.43
+    map.data[p + 3] = 255
+  }
+  return map
+}
+function DisparityExperiments({ pair, stereo, bm, filled, refined, onCompare, onRefine, busy }: {
+  pair: Pair; stereo: Stereo; bm: Stereo | null; filled: Stereo | null; refined: Stereo | null
+  onCompare: () => void; onRefine: () => void; busy: boolean
 
 }) {
 
@@ -345,6 +358,9 @@ function DisparityExperiments({ pair, stereo, bm, onCompare, busy }: {
   const evaluation = useMemo(() => truth ? evaluateDisparity(stereo.disparity, truth) : null, [stereo, truth])
 
   const bmEvaluation = useMemo(() => truth && bm ? evaluateDisparity(bm.disparity, truth) : null, [bm, truth])
+
+  const refinementEvaluation = useMemo(() => truth && refined ? evaluateDisparity(refined.disparity, truth) : null, [refined, truth])
+  const fillingEvaluation = useMemo(() => truth && filled ? evaluateDisparity(filled.disparity, truth) : null, [filled, truth])
 
   const comparison = useMemo(() => {
 
@@ -356,19 +372,39 @@ function DisparityExperiments({ pair, stereo, bm, onCompare, busy }: {
 
       bm: bm ? renderMap(bm.disparity, pair, limits) : null,
 
+      filled: filled ? renderMap(filled.disparity, pair, limits) : null,
+      refined: refined ? renderMap(refined.disparity, pair, limits) : null,
+      filledMask: refined ? filledOverlay(pair, stereo.disparity, refined.disparity) : null,
+      refinementError: refinementEvaluation ? renderMap(refinementEvaluation.error, pair, [0, 3]) : null,
+
       truth: truth ? renderMap(truth, pair, limits) : null,
 
       errors: evaluation ? renderMap(evaluation.error, pair, [0, 3]) : null,
 
     }
 
-  }, [pair, stereo, bm, truth, evaluation])
-
-
+  }, [pair, stereo, bm, filled, refined, truth, evaluation, refinementEvaluation])
 
   const rows = [{ name: "StereoSGBM", result: stereo, metrics: evaluation }]
 
   if (bm) rows.push({ name: "StereoBM", result: bm, metrics: bmEvaluation })
+
+  if (filled) rows.push({ name: "SGBM + simple filling", result: filled, metrics: fillingEvaluation })
+  if (refined) rows.push({ name: "CNN refinement", result: refined, metrics: refinementEvaluation })
+  const regionMetrics = useMemo(() => {
+    if (!truth || !filled || !refined) return null
+    const masks = stereoReferenceMasks(stereo.disparity)
+    return [
+      {name:"StereoSGBM", result:stereo},
+      {name:"SGBM + simple filling", result:filled},
+      {name:"CNN refinement", result:refined},
+    ].map(({name, result}) => ({
+      name,
+      valid: evaluateDisparity(result.disparity, truth, masks.valid, pair.calibration),
+      empty: evaluateDisparity(result.disparity, truth, masks.empty, pair.calibration),
+    }))
+  }, [truth, stereo, filled, refined, pair.calibration])
+  const pairIsCustom = pair.source === "Custom stereo pair"
 
   const percent = (value: number | null | undefined) => value == null ? "—" : (100 * value).toFixed(1) + "%"
 
@@ -380,13 +416,18 @@ function DisparityExperiments({ pair, stereo, bm, onCompare, busy }: {
 
       <div><h3>Benchmark and compare</h3><p>Compare the disparity estimates, reference errors, and CPU matching time.</p></div>
 
-      <button className="secondary" disabled={busy || !!bm} type="button" onClick={onCompare}>
-
-        {bm ? "StereoBM computed" : "Compare with StereoBM"}
-
-      </button>
+      <div className="experiment-actions">
+        <button className="secondary" disabled={busy || !!bm} type="button" onClick={onCompare}>
+          {bm ? "StereoBM computed" : "Compare with StereoBM"}
+        </button>
+        <button className="primary" disabled={busy || !!refined} type="button" onClick={onRefine}>
+          {refined ? "CNN refinement computed" : "Run trained CNN"}
+        </button>
+      </div>
 
     </div>
+
+    {pairIsCustom && <p className="figure-note">The CNN was trained on Middlebury scenes. Refinement may be unreliable on unfamiliar scenes, particularly with missing calibration or vertical misalignment.</p>}
 
     {comparison.truth && comparison.errors ? <>
 
@@ -422,7 +463,28 @@ function DisparityExperiments({ pair, stereo, bm, onCompare, busy }: {
 
     </>}
 
-    <div className="table-wrap"><table>
+    {comparison.refined && <>
+      <div className="comparison algorithm-comparison">
+        <Viewport name="SGBM simple filling" image={comparison.filled!.swatch} />
+        <Viewport name="Learned CNN refinement" image={comparison.refined.swatch} />
+      </div>
+      {comparison.filledMask && <div className="inferred-mask">
+        <Viewport name="Pixels inferred by CNN" image={comparison.filledMask} />
+        <p className="figure-note">Yellow marks original SGBM gaps estimated by the CNN. These pixels are inferred from neighboring disparity and image context.</p>
+      </div>}
+      <div className="legend comparison-legend"><span>0 px</span><span className="ramp" /><span>{stereo.search - 1} px · shared scale</span></div>
+      {comparison.refinementError && comparison.errors && <>
+        <div className="comparison algorithm-comparison">
+          <Viewport name="StereoSGBM absolute error (comparison)" image={comparison.errors.swatch} />
+          <Viewport name="CNN absolute error" image={comparison.refinementError.swatch} />
+        </div>
+        <div className="legend comparison-legend"><span>0 error</span><span className="ramp" /><span>3+ px</span></div>
+      </>}
+      <p className="figure-note">The CNN estimates disparity in unmatched areas and applies learned corrections. Use the error metrics to judge the accuracy of its inferred values.</p>
+      <p className="figure-note">CNN inference alone: {refined?.inferenceMs?.toFixed(0) ?? "—"} ms. The table includes the original SGBM time.</p>
+      <TrainingEvidence />
+    </>}
+    <div className="table-wrap" tabIndex={0} aria-label="Scrollable matching performance table"><table>
 
       <caption>Matching performance</caption>
 
@@ -444,9 +506,27 @@ function DisparityExperiments({ pair, stereo, bm, onCompare, busy }: {
 
     </table></div>
 
+    {regionMetrics && <div className="table-wrap fair-comparison" tabIndex={0} aria-label="Common reference region comparison">
+      <table>
+        <caption>Fair comparison on the same reference regions</caption>
+        <thead><tr><th scope="col">Algorithm</th><th scope="col">SGBM-valid MAE / RMSE</th><th scope="col">SGBM-empty MAE / RMSE</th>
+          {pair.calibration && <><th scope="col">Valid depth MAE / RMSE</th><th scope="col">Empty depth MAE / RMSE</th></>}
+        </tr></thead>
+        <tbody>{regionMetrics.map(row => <tr key={row.name}>
+          <th scope="row">{row.name}</th><td>{pixels(row.valid.mae)} / {pixels(row.valid.rmse)}</td>
+          <td>{pixels(row.empty.mae)} / {pixels(row.empty.rmse)}</td>
+          {pair.calibration && <>
+            <td>{row.valid.depthMae == null ? "—" : row.valid.depthMae.toFixed(3) + " / " + row.valid.depthRmse!.toFixed(3) + " m"}</td>
+            <td>{row.empty.depthMae == null ? "—" : row.empty.depthMae.toFixed(3) + " / " + row.empty.depthRmse!.toFixed(3) + " m"}</td>
+          </>}
+        </tr>)}</tbody>
+      </table>
+      <p className="figure-note">Original SGBM has no estimate in its missing region. All three methods are evaluated over the identical reference masks.</p>
+    </div>}
+
     {evaluation && <p className="figure-note">MAE and RMSE use matched reference pixels. Bad 3 px counts errors above 3 working-image pixels and missing estimates over all valid reference pixels. Coverage is the fraction of reference pixels with estimates. Error-map colors saturate at 3 px.</p>}
 
-    <p className="figure-note">Both algorithms use the same disparity search range. CPU time excludes runtime loading and measures grayscale conversion and matching.</p>
+    <p className="figure-note">Both classical methods use the same disparity search range. CNN time includes StereoSGBM matching and refinement. Runtime initialization is excluded.</p>
 
   </section>
 
@@ -464,6 +544,8 @@ export default function Lab() {
 
   const [guides, setGuides] = useState(false)
 
+  const [alignment, setAlignment] = useState<Alignment | null>(null)
+
   const [uploads, setUploads] = useState(false)
 
   const [busy, setBusy] = useState("Loading sample scene…")
@@ -473,6 +555,10 @@ export default function Lab() {
   const [stereo, setStereo] = useState<Stereo | null>(null)
 
   const [bm, setBm] = useState<Stereo | null>(null)
+
+  const [filled, setFilled] = useState<Stereo | null>(null)
+  const [refined, setRefined] = useState<Stereo | null>(null)
+  const [depthSource, setDepthSource] = useState<"sgbm" | "refined">("sgbm")
 
   const [objects, setObjects] = useState<ObjectReading[] | null>(null)
 
@@ -494,6 +580,8 @@ export default function Lab() {
 
     setPair(next)
 
+    setAlignment(null)
+
     setSelection(selected)
 
     setUploads(false)
@@ -503,6 +591,10 @@ export default function Lab() {
     setStereo(null)
 
     setBm(null)
+
+    setFilled(null)
+    setRefined(null)
+    setDepthSource("sgbm")
 
     setObjects(null)
 
@@ -630,19 +722,21 @@ export default function Lab() {
 
       }
 
+      const depthResult = depthSource === "refined" && refined ? refined : computed
+
       if (next === "objects") {
 
         if (!objects) {
 
           setObjects(await send<ObjectReading[]>({ kind: "objects", width: pair.width, height: pair.height,
 
-            left: pair.left.data, depth: computed.depth, calibration: pair.calibration }))
+            left: pair.left.data, depth: depthResult.depth, calibration: pair.calibration }))
 
         }
 
       } else {
 
-        const values = next === "disparity" ? computed.disparity : computed.depth
+        const values = next === "disparity" ? computed.disparity : depthResult.depth
 
         setMapped(renderMap(values, pair, next === "disparity" && pair.truth ? [0, computed.search - 1] : undefined))
 
@@ -670,7 +764,33 @@ export default function Lab() {
 
   }
 
-
+  async function runRefinement() {
+    if (!pair || !stereo || refined || busy) return
+    await operate("Running the trained disparity refinement model…", async () => {
+      const result = await send<{filled: Stereo; refined: Stereo}>({ kind: "refine", width: pair.width, height: pair.height,
+        left: pair.left.data, disparity: stereo.disparity, search: stereo.search, calibration: pair.calibration })
+      setFilled({ ...result.filled, elapsedMs: stereo.elapsedMs + result.filled.elapsedMs })
+      setRefined({ ...result.refined, elapsedMs: stereo.elapsedMs + result.refined.elapsedMs })
+    })
+  }
+  async function changeDepthSource(next: "sgbm" | "refined") {
+    if (!pair || !stereo || next === depthSource || busy) return
+    const result = next === "refined" ? refined : stereo
+    if (!result) return
+    if (stage === "objects") {
+      await operate("Updating object distances…", async () => {
+        const detections = await send<ObjectReading[]>({ kind: "objects", width: pair.width, height: pair.height,
+          left: pair.left.data, depth: result.depth, calibration: pair.calibration })
+        setObjects(detections)
+        setDepthSource(next)
+      })
+    } else {
+      setDepthSource(next)
+      setObjects(null)
+      setPoint(null)
+      setMapped(renderMap(result.depth, pair))
+    }
+  }
 
   async function addPair(event: FormEvent<HTMLFormElement>) {
 
@@ -688,11 +808,20 @@ export default function Lab() {
 
       }
 
-      const text = file instanceof File && file.size ? await file.text() : undefined
+      await Promise.all([validateImageUpload(left), validateImageUpload(right)])
+      const text = await readCalibrationUpload(file)
 
       const next = await makePair(left.name.replace(/\.[^.]+$/, ""), "Custom stereo pair", left, right, text)
 
       acceptPair(next, "custom")
+
+      setBusy("Checking horizontal alignment…")
+      try {
+        setAlignment(await send<Alignment>({kind:"alignment", left:next.left.data, right:next.right.data,
+          width:next.width, height:next.height, calibration:next.calibration}))
+      } catch {
+        setAlignment({status:"uncertain",matches:0,median:null,signed:null,p90:null})
+      }
 
     })
 
@@ -744,17 +873,16 @@ export default function Lab() {
 
   }
 
-
+  const activeDepth = depthSource === "refined" && refined ? refined : stereo
 
   const relative = stage === "depth" && unitMode === "relative"
 
-  const divisor = relative && pair?.calibration ? stereo?.reference ?? 1 : 1
+  const divisor = relative && pair?.calibration ? activeDepth?.reference ?? 1 : 1
 
   const unit = stage === "disparity" ? "px" : relative ? "× median" : "m"
 
-  const probeValue = point && pair && stereo
-
-    ? (stage === "disparity" ? stereo.disparity : stereo.depth)[point.y * pair.width + point.x] / divisor
+  const probeValue = point && pair && stereo && activeDepth
+    ? (stage === "disparity" ? stereo.disparity : activeDepth.depth)[point.y * pair.width + point.x] / divisor
 
     : null
 
@@ -816,11 +944,9 @@ export default function Lab() {
 
           {uploads && <form onSubmit={addPair} className="upload-form">
 
-            <p>Use a rectified pair. Files stay on this device.</p>
-
-            <label>Left image <input required name="left" type="file" accept="image/*" /></label>
-
-            <label>Right image <input required name="right" type="file" accept="image/*" /></label>
+            <p>Use rectified images up to 20 MB each. Files stay on this device.</p>
+            <label>Left image <input required name="left" type="file" accept={imageAccept} /></label>
+            <label>Right image <input required name="right" type="file" accept={imageAccept} /></label>
 
             <label>Calibration <small>(optional)</small><input name="calibration" type="file" accept=".txt,text/plain" /></label>
 
@@ -866,6 +992,12 @@ export default function Lab() {
 
                 onChange={event => setGuides(event.target.checked)} /> Scanlines</label>}
 
+              {(stage === "depth" || stage === "objects") && refined && <label className="toggle">Depth source
+                <select value={depthSource} disabled={!!busy} onChange={event => void changeDepthSource(event.target.value as "sgbm" | "refined")}>
+                  <option value="sgbm">StereoSGBM</option><option value="refined">Trained CNN</option>
+                </select>
+              </label>}
+
               {stage === "depth" && pair?.calibration && <label className="toggle">Show
 
                 <select value={unitMode} onChange={event => setUnitMode(event.target.value as "metres" | "relative")}>
@@ -880,6 +1012,15 @@ export default function Lab() {
 
             {error && <p className="notice error" role="alert">{error}</p>}
 
+            {alignment && alignment.status !== "likely-aligned" && <div className="notice alignment-warning" role="alert">
+              {alignment.status === "misaligned"
+                ? `Possible vertical misalignment: median absolute offset ${alignment.median?.toFixed(2)} px across ${alignment.matches} feature matches. Rectify the pair before interpreting disparity or CNN depth.`
+                : "Alignment could not be verified reliably. Use the scanlines and confirm rectification before interpreting the results."}
+            </div>}
+            {alignment?.status === "likely-aligned" && stage === "alignment" && <p className="notice">
+              Feature check: median vertical offset {alignment.median?.toFixed(2)} px across {alignment.matches} matches. Inspect the scanlines to confirm.
+            </p>}
+
             {busy && <p className="notice progress" role="status">{busy}</p>}
 
             {pair ? <>
@@ -892,7 +1033,7 @@ export default function Lab() {
 
               </div>}
 
-              {(stage === "disparity" || stage === "depth") && mapped && stereo && <>
+              {(stage === "disparity" || stage === "depth") && mapped && stereo && activeDepth && <>
 
                 <div className="comparison">
 
@@ -914,7 +1055,7 @@ export default function Lab() {
 
                   </div>
 
-                  <span>{((stage === "depth" ? stereo.depthCoverage : stereo.coverage) * 100).toFixed(1)}% valid pixels</span>
+                  <span>{((stage === "depth" ? activeDepth.depthCoverage : stereo.coverage) * 100).toFixed(1)}% valid pixels</span>
 
                 </div>
 
@@ -928,11 +1069,11 @@ export default function Lab() {
 
                 {stage === "depth" && relative && <p className="figure-note">A value of 1 equals the scene median. {pair.calibration ? "" : "The estimate uses inverse disparity because calibration is missing."}</p>}
 
-                {stage === "disparity" && <DisparityExperiments pair={pair} stereo={stereo} bm={bm} onCompare={() => void compareAlgorithms()} busy={!!busy} />}
+                {stage === "disparity" && <DisparityExperiments pair={pair} stereo={stereo} bm={bm} filled={filled} refined={refined} onCompare={() => void compareAlgorithms()} onRefine={() => void runRefinement()} busy={!!busy} />}
 
                 {stage === "depth" && (pair.calibration
 
-                  ? <PointCloud key={pair.name} image={pair.left} depth={stereo.depth} calibration={pair.calibration} />
+                  ? <PointCloud key={pair.name + depthSource} image={pair.left} depth={activeDepth.depth} calibration={pair.calibration} />
 
                   : <section className="experiment"><h3>3D point cloud</h3><p className="figure-note">Provide a valid stereo calibration file to reconstruct metric 3D points. Relative depth remains available above.</p></section>)}
 
@@ -995,10 +1136,3 @@ export default function Lab() {
   </>
 
 }
-
-
-
-
-
-
-

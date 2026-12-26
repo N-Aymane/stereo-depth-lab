@@ -143,3 +143,21 @@ td { color: var(--muted); }
   .benchmark-scroll-hint { display: block; }
   .benchmark-table { margin-top: 4px; }
 }
+.experiment-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.training-evidence { margin-top: 16px; padding: 12px; border: 1px solid var(--rule); border-radius: 5px; background: #f1f6f4; }
+.training-evidence summary { cursor: pointer; color: var(--accent); font-size: .88rem; font-weight: 700; }
+.training-evidence a { color: var(--accent); }
+.training-splits { display: grid; gap: 10px; margin: 14px 0; font-size: .8rem; }
+.training-splits div { display: grid; grid-template-columns: minmax(100px, 140px) 1fr; gap: 10px; }
+.training-splits dt { font-weight: 700; }
+.training-splits dd { margin: 0; color: var(--muted); }
+.panel-heading { flex-wrap: wrap; }
+@media (max-width: 450px) {
+  .experiment-actions { width: 100%; }
+  .training-splits div { grid-template-columns: 1fr; gap: 3px; }
+}
+.inferred-mask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 0.7fr); gap: 14px; align-items: center; margin-top: 16px; }
+.fair-comparison { margin-top: 16px; }
+.fair-comparison .figure-note { padding-bottom: 6px; }
+@media (max-width: 600px) { .inferred-mask { grid-template-columns: 1fr; } }
+.alignment-warning { background: #fcf0d8; color: #654819; border: 1px solid #d9c28d; }

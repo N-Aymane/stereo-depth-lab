@@ -1,0 +1,476 @@
+{
+  "Adirondack": {
+    "split": "train",
+    "dimensions": {
+      "original_width": 1436,
+      "original_height": 992,
+      "width": 960,
+      "height": 663
+    },
+    "reference_invalid_fraction": 0.0037738813474107458,
+    "disparity_px": {
+      "min": 12.642989158630371,
+      "max": 84.29612731933594,
+      "mean": 38.22969055175781,
+      "std": 17.37394142150879,
+      "median": 39.534950256347656,
+      "histogram": [
+        100868,
+        131470,
+        19715,
+        39508,
+        49592,
+        66009,
+        89852,
+        82193,
+        30701,
+        11073,
+        8442,
+        4655
+      ],
+      "bin_edges": [
+        12.642989158630371,
+        18.614084243774414,
+        24.58517837524414,
+        30.5562744140625,
+        36.527366638183594,
+        42.49846267700195,
+        48.46955871582031,
+        54.44065475463867,
+        60.411746978759766,
+        66.38284301757812,
+        72.35393524169922,
+        78.32503509521484,
+        84.29612731933594
+      ]
+    },
+    "sgbm": {
+      "reference_pixels": 634078,
+      "estimated_pixels": 505081,
+      "mae_px": 1.8464609384536743,
+      "rmse_px": 7.1988654136657715,
+      "coverage": 0.7965597292446671,
+      "bad3": 0.25494970650298543,
+      "depth_mae_m": 0.03754624351859093,
+      "depth_rmse_m": 0.14510755240917206,
+      "depth_evaluated_pixels": 505081,
+      "sgbm_valid": {
+        "reference_pixels": 505081,
+        "estimated_pixels": 505081,
+        "mae_px": 1.8464609384536743,
+        "rmse_px": 7.1988654136657715,
+        "coverage": 1.0,
+        "bad3": 0.0646648755348152,
+        "depth_mae_m": 0.03754624351859093,
+        "depth_rmse_m": 0.14510755240917206,
+        "depth_evaluated_pixels": 505081
+      },
+      "sgbm_empty": {
+        "reference_pixels": 128997,
+        "estimated_pixels": 0,
+        "mae_px": null,
+        "rmse_px": null,
+        "coverage": 0.0,
+        "bad3": 1.0,
+        "depth_mae_m": null,
+        "depth_rmse_m": null,
+        "depth_evaluated_pixels": 0
+      }
+    }
+  },
+  "Jadeplant": {
+    "split": "validation",
+    "dimensions": {
+      "original_width": 1318,
+      "original_height": 994,
+      "width": 960,
+      "height": 724
+    },
+    "reference_invalid_fraction": 0.015662407918968668,
+    "disparity_px": {
+      "min": 14.180843353271484,
+      "max": 209.42144775390625,
+      "mean": 95.40914154052734,
+      "std": 57.14093017578125,
+      "median": 97.11920928955078,
+      "histogram": [
+        201102,
+        0,
+        713,
+        32556,
+        92939,
+        105126,
+        47085,
+        46808,
+        59313,
+        36476,
+        18973,
+        43063
+      ],
+      "bin_edges": [
+        14.180843353271484,
+        30.45089340209961,
+        46.720943450927734,
+        62.99099349975586,
+        79.26104736328125,
+        95.53109741210938,
+        111.8011474609375,
+        128.07119750976562,
+        144.34124755859375,
+        160.61129760742188,
+        176.88134765625,
+        193.15139770507812,
+        209.42144775390625
+      ]
+    },
+    "sgbm": {
+      "reference_pixels": 684154,
+      "estimated_pixels": 381061,
+      "mae_px": 6.082198619842529,
+      "rmse_px": 21.6346435546875,
+      "coverage": 0.5569813229185242,
+      "bad3": 0.505478298745604,
+      "depth_mae_m": 0.03954148665070534,
+      "depth_rmse_m": 0.1469048112630844,
+      "depth_evaluated_pixels": 381061,
+      "sgbm_valid": {
+        "reference_pixels": 381061,
+        "estimated_pixels": 381061,
+        "mae_px": 6.082198619842529,
+        "rmse_px": 21.6346435546875,
+        "coverage": 1.0,
+        "bad3": 0.11213952621758722,
+        "depth_mae_m": 0.03954148665070534,
+        "depth_rmse_m": 0.1469048112630844,
+        "depth_evaluated_pixels": 381061
+      },
+      "sgbm_empty": {
+        "reference_pixels": 303093,
+        "estimated_pixels": 0,
+        "mae_px": null,
+        "rmse_px": null,
+        "coverage": 0.0,
+        "bad3": 1.0,
+        "depth_mae_m": null,
+        "depth_rmse_m": null,
+        "depth_evaluated_pixels": 0
+      }
+    }
+  },
+  "Pipes": {
+    "split": "train",
+    "dimensions": {
+      "original_width": 1470,
+      "original_height": 970,
+      "width": 960,
+      "height": 633
+    },
+    "reference_invalid_fraction": 0.035554897314376,
+    "disparity_px": {
+      "min": 10.510403633117676,
+      "max": 87.88089752197266,
+      "mean": 41.02457809448242,
+      "std": 18.508224487304688,
+      "median": 33.613121032714844,
+      "histogram": [
+        32629,
+        46666,
+        130291,
+        108749,
+        40041,
+        28513,
+        49158,
+        54729,
+        38033,
+        24973,
+        18626,
+        13666
+      ],
+      "bin_edges": [
+        10.510403633117676,
+        16.957944869995117,
+        23.405485153198242,
+        29.85302734375,
+        36.300567626953125,
+        42.74810791015625,
+        49.19565200805664,
+        55.643192291259766,
+        62.09073257446289,
+        68.53827667236328,
+        74.9858169555664,
+        81.43335723876953,
+        87.88089752197266
+      ]
+    },
+    "sgbm": {
+      "reference_pixels": 586074,
+      "estimated_pixels": 451528,
+      "mae_px": 2.4179000854492188,
+      "rmse_px": 8.403972625732422,
+      "coverage": 0.7704283076881077,
+      "bad3": 0.3054733702569983,
+      "depth_mae_m": 0.19439786672592163,
+      "depth_rmse_m": 0.6976585388183594,
+      "depth_evaluated_pixels": 451528,
+      "sgbm_valid": {
+        "reference_pixels": 451528,
+        "estimated_pixels": 451528,
+        "mae_px": 2.4179000854492188,
+        "rmse_px": 8.403972625732422,
+        "coverage": 1.0,
+        "bad3": 0.09851880725004872,
+        "depth_mae_m": 0.19439786672592163,
+        "depth_rmse_m": 0.6976585388183594,
+        "depth_evaluated_pixels": 451528
+      },
+      "sgbm_empty": {
+        "reference_pixels": 134546,
+        "estimated_pixels": 0,
+        "mae_px": null,
+        "rmse_px": null,
+        "coverage": 0.0,
+        "bad3": 1.0,
+        "depth_mae_m": null,
+        "depth_rmse_m": null,
+        "depth_evaluated_pixels": 0
+      }
+    }
+  },
+  "Playroom": {
+    "split": "train",
+    "dimensions": {
+      "original_width": 1398,
+      "original_height": 952,
+      "width": 960,
+      "height": 654
+    },
+    "reference_invalid_fraction": 0.05411888379204888,
+    "disparity_px": {
+      "min": 13.265071868896484,
+      "max": 101.13243865966797,
+      "mean": 51.60437774658203,
+      "std": 22.808019638061523,
+      "median": 47.72190856933594,
+      "histogram": [
+        25159,
+        70277,
+        102670,
+        63256,
+        54125,
+        56514,
+        36178,
+        24269,
+        63885,
+        52032,
+        28266,
+        17231
+      ],
+      "bin_edges": [
+        13.265071868896484,
+        20.587352752685547,
+        27.90963363647461,
+        35.23191452026367,
+        42.554195404052734,
+        49.8764762878418,
+        57.198753356933594,
+        64.52103424072266,
+        71.84331512451172,
+        79.16559600830078,
+        86.48787689208984,
+        93.8101577758789,
+        101.13243865966797
+      ]
+    },
+    "sgbm": {
+      "reference_pixels": 593862,
+      "estimated_pixels": 429869,
+      "mae_px": 1.847970962524414,
+      "rmse_px": 6.072371959686279,
+      "coverage": 0.7238533531359137,
+      "bad3": 0.345329386288397,
+      "depth_mae_m": 0.04724197834730148,
+      "depth_rmse_m": 0.1651546210050583,
+      "depth_evaluated_pixels": 429869,
+      "sgbm_valid": {
+        "reference_pixels": 429869,
+        "estimated_pixels": 429869,
+        "mae_px": 1.847970962524414,
+        "rmse_px": 6.072371959686279,
+        "coverage": 1.0,
+        "bad3": 0.09557562885437192,
+        "depth_mae_m": 0.04724197834730148,
+        "depth_rmse_m": 0.1651546210050583,
+        "depth_evaluated_pixels": 429869
+      },
+      "sgbm_empty": {
+        "reference_pixels": 163993,
+        "estimated_pixels": 0,
+        "mae_px": null,
+        "rmse_px": null,
+        "coverage": 0.0,
+        "bad3": 1.0,
+        "depth_mae_m": null,
+        "depth_rmse_m": null,
+        "depth_evaluated_pixels": 0
+      }
+    }
+  },
+  "Recycle": {
+    "split": "train",
+    "dimensions": {
+      "original_width": 1440,
+      "original_height": 972,
+      "width": 960,
+      "height": 648
+    },
+    "reference_invalid_fraction": 0.01684992283950615,
+    "disparity_px": {
+      "min": 12.440521240234375,
+      "max": 74.47444915771484,
+      "mean": 34.228858947753906,
+      "std": 14.3071928024292,
+      "median": 34.442222595214844,
+      "histogram": [
+        64064,
+        128819,
+        49901,
+        51245,
+        69854,
+        95666,
+        55075,
+        28666,
+        26835,
+        25727,
+        10510,
+        5236
+      ],
+      "bin_edges": [
+        12.440521240234375,
+        17.610015869140625,
+        22.779508590698242,
+        27.949003219604492,
+        33.11849594116211,
+        38.28799057006836,
+        43.45748519897461,
+        48.62697982788086,
+        53.79647445678711,
+        58.965965270996094,
+        64.13545989990234,
+        69.3049545288086,
+        74.47444915771484
+      ]
+    },
+    "sgbm": {
+      "reference_pixels": 611598,
+      "estimated_pixels": 510721,
+      "mae_px": 1.0383520126342773,
+      "rmse_px": 3.882072687149048,
+      "coverage": 0.8350599576846229,
+      "bad3": 0.20908995778272657,
+      "depth_mae_m": 0.02165689691901207,
+      "depth_rmse_m": 0.08839245140552521,
+      "depth_evaluated_pixels": 510721,
+      "sgbm_valid": {
+        "reference_pixels": 510721,
+        "estimated_pixels": 510721,
+        "mae_px": 1.0383520126342773,
+        "rmse_px": 3.882072687149048,
+        "coverage": 1.0,
+        "bad3": 0.05287035387227077,
+        "depth_mae_m": 0.02165689691901207,
+        "depth_rmse_m": 0.08839245140552521,
+        "depth_evaluated_pixels": 510721
+      },
+      "sgbm_empty": {
+        "reference_pixels": 100877,
+        "estimated_pixels": 0,
+        "mae_px": null,
+        "rmse_px": null,
+        "coverage": 0.0,
+        "bad3": 1.0,
+        "depth_mae_m": null,
+        "depth_rmse_m": null,
+        "depth_evaluated_pixels": 0
+      }
+    }
+  },
+  "Shelves": {
+    "split": "validation",
+    "dimensions": {
+      "original_width": 1476,
+      "original_height": 994,
+      "width": 960,
+      "height": 647
+    },
+    "reference_invalid_fraction": 0.10225560278207113,
+    "disparity_px": {
+      "min": 18.199819564819336,
+      "max": 65.64246368408203,
+      "mean": 39.1138916015625,
+      "std": 10.464136123657227,
+      "median": 37.706504821777344,
+      "histogram": [
+        13956,
+        33595,
+        74264,
+        65061,
+        99152,
+        77538,
+        69608,
+        33395,
+        28245,
+        9375,
+        40791,
+        12627
+      ],
+      "bin_edges": [
+        18.199819564819336,
+        22.15337371826172,
+        26.10692596435547,
+        30.06048011779785,
+        34.014034271240234,
+        37.967586517333984,
+        41.921142578125,
+        45.87469482421875,
+        49.8282470703125,
+        53.781803131103516,
+        57.735355377197266,
+        61.68891143798828,
+        65.64246368408203
+      ]
+    },
+    "sgbm": {
+      "reference_pixels": 557607,
+      "estimated_pixels": 430012,
+      "mae_px": 2.1705851554870605,
+      "rmse_px": 5.772465705871582,
+      "coverage": 0.7711739630241371,
+      "bad3": 0.354364274480055,
+      "depth_mae_m": 0.07008551806211472,
+      "depth_rmse_m": 0.20200267434120178,
+      "depth_evaluated_pixels": 430012,
+      "sgbm_valid": {
+        "reference_pixels": 430012,
+        "estimated_pixels": 430012,
+        "mae_px": 2.1705851554870605,
+        "rmse_px": 5.772465705871582,
+        "coverage": 1.0,
+        "bad3": 0.1627884803214794,
+        "depth_mae_m": 0.07008551806211472,
+        "depth_rmse_m": 0.20200267434120178,
+        "depth_evaluated_pixels": 430012
+      },
+      "sgbm_empty": {
+        "reference_pixels": 127595,
+        "estimated_pixels": 0,
+        "mae_px": null,
+        "rmse_px": null,
+        "coverage": 0.0,
+        "bad3": 1.0,
+        "depth_mae_m": null,
+        "depth_rmse_m": null,
+        "depth_evaluated_pixels": 0
+      }
+    }
+  }
+}

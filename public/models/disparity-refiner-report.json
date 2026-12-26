@@ -1,0 +1,1182 @@
+{
+  "model": "Residual U-Net",
+  "architecture": "deep",
+  "parameters": 65729,
+  "training_device": "CPU",
+  "training_seconds": 144.62197759980336,
+  "pytorch_version": "2.8.0+cpu",
+  "opencv_version": "4.11.0",
+  "seed": 23,
+  "epochs": 14,
+  "best_epoch": 14,
+  "steps_per_epoch": 65,
+  "batch_size": 8,
+  "patch_size": 112,
+  "pad_multiple": 8,
+  "train_scenes": [
+    "Adirondack",
+    "Backpack",
+    "Cable",
+    "Couch",
+    "Flowers",
+    "Mask",
+    "Pipes",
+    "Playroom",
+    "Playtable",
+    "PlaytableP",
+    "Recycle",
+    "Shopvac",
+    "Sticks",
+    "Storage",
+    "Sword1",
+    "Sword2",
+    "Umbrella",
+    "Vintage"
+  ],
+  "validation_scenes": [
+    "Bicycle1",
+    "Classroom1",
+    "Jadeplant",
+    "Shelves"
+  ],
+  "holdout_scenes": [
+    "Motorcycle",
+    "MotorcycleE",
+    "Piano",
+    "PianoL"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_masked_l1": 0.07349937967956066,
+      "validation_bad3": 0.22073680108462598,
+      "validation_mae_px": 7.5063090324401855
+    },
+    {
+      "epoch": 2,
+      "train_masked_l1": 0.0735846939854897,
+      "validation_bad3": 0.22162261762308755,
+      "validation_mae_px": 7.479018181562424
+    },
+    {
+      "epoch": 3,
+      "train_masked_l1": 0.06925023668087446,
+      "validation_bad3": 0.22062520228387666,
+      "validation_mae_px": 7.5115834176540375
+    },
+    {
+      "epoch": 4,
+      "train_masked_l1": 0.07162090385189424,
+      "validation_bad3": 0.22237822312490527,
+      "validation_mae_px": 7.4638471603393555
+    },
+    {
+      "epoch": 5,
+      "train_masked_l1": 0.07995996354864193,
+      "validation_bad3": 0.2226425074977764,
+      "validation_mae_px": 7.458716243505478
+    },
+    {
+      "epoch": 6,
+      "train_masked_l1": 0.07389191538095474,
+      "validation_bad3": 0.22267285582724977,
+      "validation_mae_px": 7.453955501317978
+    },
+    {
+      "epoch": 7,
+      "train_masked_l1": 0.07347761879746731,
+      "validation_bad3": 0.2210359568930991,
+      "validation_mae_px": 7.492383182048798
+    },
+    {
+      "epoch": 8,
+      "train_masked_l1": 0.06743515165379414,
+      "validation_bad3": 0.220991114656108,
+      "validation_mae_px": 7.493950039148331
+    },
+    {
+      "epoch": 9,
+      "train_masked_l1": 0.07402230406609865,
+      "validation_bad3": 0.22130533674832506,
+      "validation_mae_px": 7.483987867832184
+    },
+    {
+      "epoch": 10,
+      "train_masked_l1": 0.06864177318146596,
+      "validation_bad3": 0.22165973678330606,
+      "validation_mae_px": 7.476211488246918
+    },
+    {
+      "epoch": 11,
+      "train_masked_l1": 0.07772799303325323,
+      "validation_bad3": 0.22177997198933053,
+      "validation_mae_px": 7.450265526771545
+    },
+    {
+      "epoch": 12,
+      "train_masked_l1": 0.07829848292928476,
+      "validation_bad3": 0.2204993485524597,
+      "validation_mae_px": 7.418268769979477
+    },
+    {
+      "epoch": 13,
+      "train_masked_l1": 0.07226447921532851,
+      "validation_bad3": 0.2200361220258764,
+      "validation_mae_px": 7.39311346411705
+    },
+    {
+      "epoch": 14,
+      "train_masked_l1": 0.06791281456557605,
+      "validation_bad3": 0.2195574920333216,
+      "validation_mae_px": 7.380021274089813
+    }
+  ],
+  "initial_validation": {
+    "Jadeplant": {
+      "sgbm": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 381061,
+        "mae_px": 6.082198619842529,
+        "rmse_px": 21.6346435546875,
+        "coverage": 0.5569813229185242,
+        "bad3": 0.505478298745604,
+        "depth_mae_m": 0.03954148665070534,
+        "depth_rmse_m": 0.1469048112630844,
+        "depth_evaluated_pixels": 381061,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 684154,
+        "mae_px": 22.847118377685547,
+        "rmse_px": 44.33185577392578,
+        "coverage": 1.0,
+        "bad3": 0.3989101868877475,
+        "depth_mae_m": 0.16080251336097717,
+        "depth_rmse_m": 0.3190392851829529,
+        "depth_evaluated_pixels": 684154,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 303093,
+          "mae_px": 43.924652099609375,
+          "rmse_px": 62.0300407409668,
+          "coverage": 1.0,
+          "bad3": 0.7594500697805624,
+          "depth_mae_m": 0.3132569491863251,
+          "depth_rmse_m": 0.4501369297504425,
+          "depth_evaluated_pixels": 303093
+        }
+      },
+      "refined": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 684154,
+        "mae_px": 22.847118377685547,
+        "rmse_px": 44.33185577392578,
+        "coverage": 1.0,
+        "bad3": 0.3989101868877475,
+        "depth_mae_m": 0.16080251336097717,
+        "depth_rmse_m": 0.3190392851829529,
+        "depth_evaluated_pixels": 684154,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 303093,
+          "mae_px": 43.924652099609375,
+          "rmse_px": 62.0300407409668,
+          "coverage": 1.0,
+          "bad3": 0.7594500697805624,
+          "depth_mae_m": 0.3132569491863251,
+          "depth_rmse_m": 0.4501369297504425,
+          "depth_evaluated_pixels": 303093
+        }
+      }
+    },
+    "Shelves": {
+      "sgbm": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 430012,
+        "mae_px": 2.1705851554870605,
+        "rmse_px": 5.772465705871582,
+        "coverage": 0.7711739630241371,
+        "bad3": 0.354364274480055,
+        "depth_mae_m": 0.07008551806211472,
+        "depth_rmse_m": 0.20200267434120178,
+        "depth_evaluated_pixels": 430012,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 557607,
+        "mae_px": 3.2387423515319824,
+        "rmse_px": 7.386266708374023,
+        "coverage": 1.0,
+        "bad3": 0.23518894131529913,
+        "depth_mae_m": 0.10611659288406372,
+        "depth_rmse_m": 0.25357329845428467,
+        "depth_evaluated_pixels": 557607,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 127595,
+          "mae_px": 6.838573932647705,
+          "rmse_px": 11.230478286743164,
+          "coverage": 1.0,
+          "bad3": 0.4791880559583056,
+          "depth_mae_m": 0.22754597663879395,
+          "depth_rmse_m": 0.37878531217575073,
+          "depth_evaluated_pixels": 127595
+        }
+      },
+      "refined": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 557607,
+        "mae_px": 3.2387423515319824,
+        "rmse_px": 7.386266708374023,
+        "coverage": 1.0,
+        "bad3": 0.23518894131529913,
+        "depth_mae_m": 0.10611659288406372,
+        "depth_rmse_m": 0.25357329845428467,
+        "depth_evaluated_pixels": 557607,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 127595,
+          "mae_px": 6.838573932647705,
+          "rmse_px": 11.230478286743164,
+          "coverage": 1.0,
+          "bad3": 0.4791880559583056,
+          "depth_mae_m": 0.22754597663879395,
+          "depth_rmse_m": 0.37878531217575073,
+          "depth_evaluated_pixels": 127595
+        }
+      }
+    },
+    "Bicycle1": {
+      "sgbm": {
+        "reference_pixels": 604407,
+        "estimated_pixels": 493431,
+        "mae_px": 2.25990629196167,
+        "rmse_px": 5.658039093017578,
+        "coverage": 0.8163886255453693,
+        "bad3": 0.3153206365909065,
+        "depth_mae_m": 0.0998716801404953,
+        "depth_rmse_m": 0.25164148211479187,
+        "depth_evaluated_pixels": 493431,
+        "sgbm_valid": {
+          "reference_pixels": 493431,
+          "estimated_pixels": 493431,
+          "mae_px": 2.25990629196167,
+          "rmse_px": 5.658039093017578,
+          "coverage": 1.0,
+          "bad3": 0.16133157422213035,
+          "depth_mae_m": 0.0998716801404953,
+          "depth_rmse_m": 0.25164148211479187,
+          "depth_evaluated_pixels": 493431
+        },
+        "sgbm_empty": {
+          "reference_pixels": 110976,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 604407,
+        "estimated_pixels": 604407,
+        "mae_px": 2.820012331008911,
+        "rmse_px": 6.567476272583008,
+        "coverage": 1.0,
+        "bad3": 0.1930172880194968,
+        "depth_mae_m": 0.12562716007232666,
+        "depth_rmse_m": 0.29520371556282043,
+        "depth_evaluated_pixels": 604407,
+        "sgbm_valid": {
+          "reference_pixels": 493431,
+          "estimated_pixels": 493431,
+          "mae_px": 2.25990629196167,
+          "rmse_px": 5.658039093017578,
+          "coverage": 1.0,
+          "bad3": 0.16133157422213035,
+          "depth_mae_m": 0.0998716801404953,
+          "depth_rmse_m": 0.25164148211479187,
+          "depth_evaluated_pixels": 493431
+        },
+        "sgbm_empty": {
+          "reference_pixels": 110976,
+          "estimated_pixels": 110976,
+          "mae_px": 5.310405731201172,
+          "rmse_px": 9.62117862701416,
+          "coverage": 1.0,
+          "bad3": 0.333901023644752,
+          "depth_mae_m": 0.24014343321323395,
+          "depth_rmse_m": 0.4393901228904724,
+          "depth_evaluated_pixels": 110976
+        }
+      },
+      "refined": {
+        "reference_pixels": 604407,
+        "estimated_pixels": 604407,
+        "mae_px": 2.820012331008911,
+        "rmse_px": 6.567476272583008,
+        "coverage": 1.0,
+        "bad3": 0.1930172880194968,
+        "depth_mae_m": 0.12562716007232666,
+        "depth_rmse_m": 0.29520371556282043,
+        "depth_evaluated_pixels": 604407,
+        "sgbm_valid": {
+          "reference_pixels": 493431,
+          "estimated_pixels": 493431,
+          "mae_px": 2.25990629196167,
+          "rmse_px": 5.658039093017578,
+          "coverage": 1.0,
+          "bad3": 0.16133157422213035,
+          "depth_mae_m": 0.0998716801404953,
+          "depth_rmse_m": 0.25164148211479187,
+          "depth_evaluated_pixels": 493431
+        },
+        "sgbm_empty": {
+          "reference_pixels": 110976,
+          "estimated_pixels": 110976,
+          "mae_px": 5.310405731201172,
+          "rmse_px": 9.62117862701416,
+          "coverage": 1.0,
+          "bad3": 0.333901023644752,
+          "depth_mae_m": 0.24014343321323395,
+          "depth_rmse_m": 0.4393901228904724,
+          "depth_evaluated_pixels": 110976
+        }
+      }
+    },
+    "Classroom1": {
+      "sgbm": {
+        "reference_pixels": 580440,
+        "estimated_pixels": 512208,
+        "mae_px": 0.7343115210533142,
+        "rmse_px": 3.6701338291168213,
+        "coverage": 0.8824477982220384,
+        "bad3": 0.14328440493418787,
+        "depth_mae_m": 0.061764247715473175,
+        "depth_rmse_m": 0.3042157292366028,
+        "depth_evaluated_pixels": 512208,
+        "sgbm_valid": {
+          "reference_pixels": 512208,
+          "estimated_pixels": 512208,
+          "mae_px": 0.7343115210533142,
+          "rmse_px": 3.6701338291168213,
+          "coverage": 1.0,
+          "bad3": 0.029160028738325055,
+          "depth_mae_m": 0.061764247715473175,
+          "depth_rmse_m": 0.3042157292366028,
+          "depth_evaluated_pixels": 512208
+        },
+        "sgbm_empty": {
+          "reference_pixels": 68232,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 580440,
+        "estimated_pixels": 580440,
+        "mae_px": 1.211050271987915,
+        "rmse_px": 5.216892719268799,
+        "coverage": 1.0,
+        "bad3": 0.05404520708428089,
+        "depth_mae_m": 0.09577557444572449,
+        "depth_rmse_m": 0.38931578397750854,
+        "depth_evaluated_pixels": 580440,
+        "sgbm_valid": {
+          "reference_pixels": 512208,
+          "estimated_pixels": 512208,
+          "mae_px": 0.7343115210533142,
+          "rmse_px": 3.6701338291168213,
+          "coverage": 1.0,
+          "bad3": 0.029160028738325055,
+          "depth_mae_m": 0.061764247715473175,
+          "depth_rmse_m": 0.3042157292366028,
+          "depth_evaluated_pixels": 512208
+        },
+        "sgbm_empty": {
+          "reference_pixels": 68232,
+          "estimated_pixels": 68232,
+          "mae_px": 4.78986120223999,
+          "rmse_px": 11.419540405273438,
+          "coverage": 1.0,
+          "bad3": 0.24085473091804432,
+          "depth_mae_m": 0.3510938584804535,
+          "depth_rmse_m": 0.7711149454116821,
+          "depth_evaluated_pixels": 68232
+        }
+      },
+      "refined": {
+        "reference_pixels": 580440,
+        "estimated_pixels": 580440,
+        "mae_px": 1.211050271987915,
+        "rmse_px": 5.216892719268799,
+        "coverage": 1.0,
+        "bad3": 0.05404520708428089,
+        "depth_mae_m": 0.09577557444572449,
+        "depth_rmse_m": 0.38931578397750854,
+        "depth_evaluated_pixels": 580440,
+        "sgbm_valid": {
+          "reference_pixels": 512208,
+          "estimated_pixels": 512208,
+          "mae_px": 0.7343115210533142,
+          "rmse_px": 3.6701338291168213,
+          "coverage": 1.0,
+          "bad3": 0.029160028738325055,
+          "depth_mae_m": 0.061764247715473175,
+          "depth_rmse_m": 0.3042157292366028,
+          "depth_evaluated_pixels": 512208
+        },
+        "sgbm_empty": {
+          "reference_pixels": 68232,
+          "estimated_pixels": 68232,
+          "mae_px": 4.78986120223999,
+          "rmse_px": 11.419540405273438,
+          "coverage": 1.0,
+          "bad3": 0.24085473091804432,
+          "depth_mae_m": 0.3510938584804535,
+          "depth_rmse_m": 0.7711149454116821,
+          "depth_evaluated_pixels": 68232
+        }
+      }
+    }
+  },
+  "validation": {
+    "Jadeplant": {
+      "sgbm": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 381061,
+        "mae_px": 6.082198619842529,
+        "rmse_px": 21.6346435546875,
+        "coverage": 0.5569813229185242,
+        "bad3": 0.505478298745604,
+        "depth_mae_m": 0.03954148665070534,
+        "depth_rmse_m": 0.1469048112630844,
+        "depth_evaluated_pixels": 381061,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 684154,
+        "mae_px": 22.847118377685547,
+        "rmse_px": 44.33185577392578,
+        "coverage": 1.0,
+        "bad3": 0.3989101868877475,
+        "depth_mae_m": 0.16080251336097717,
+        "depth_rmse_m": 0.3190392851829529,
+        "depth_evaluated_pixels": 684154,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.082198619842529,
+          "rmse_px": 21.6346435546875,
+          "coverage": 1.0,
+          "bad3": 0.11213952621758722,
+          "depth_mae_m": 0.03954148665070534,
+          "depth_rmse_m": 0.1469048112630844,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 303093,
+          "mae_px": 43.924652099609375,
+          "rmse_px": 62.0300407409668,
+          "coverage": 1.0,
+          "bad3": 0.7594500697805624,
+          "depth_mae_m": 0.3132569491863251,
+          "depth_rmse_m": 0.4501369297504425,
+          "depth_evaluated_pixels": 303093
+        }
+      },
+      "refined": {
+        "reference_pixels": 684154,
+        "estimated_pixels": 684154,
+        "mae_px": 22.302913665771484,
+        "rmse_px": 43.306549072265625,
+        "coverage": 1.0,
+        "bad3": 0.39713280927978206,
+        "depth_mae_m": 0.1575929969549179,
+        "depth_rmse_m": 0.3129877746105194,
+        "depth_evaluated_pixels": 684154,
+        "sgbm_valid": {
+          "reference_pixels": 381061,
+          "estimated_pixels": 381061,
+          "mae_px": 6.080265522003174,
+          "rmse_px": 21.605026245117188,
+          "coverage": 1.0,
+          "bad3": 0.11235209061016478,
+          "depth_mae_m": 0.039512891322374344,
+          "depth_rmse_m": 0.14675618708133698,
+          "depth_evaluated_pixels": 381061
+        },
+        "sgbm_empty": {
+          "reference_pixels": 303093,
+          "estimated_pixels": 303093,
+          "mae_px": 42.69869613647461,
+          "rmse_px": 60.38632583618164,
+          "coverage": 1.0,
+          "bad3": 0.7551708551500694,
+          "depth_mae_m": 0.306048184633255,
+          "depth_rmse_m": 0.4405050277709961,
+          "depth_evaluated_pixels": 303093
+        }
+      }
+    },
+    "Shelves": {
+      "sgbm": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 430012,
+        "mae_px": 2.1705851554870605,
+        "rmse_px": 5.772465705871582,
+        "coverage": 0.7711739630241371,
+        "bad3": 0.354364274480055,
+        "depth_mae_m": 0.07008551806211472,
+        "depth_rmse_m": 0.20200267434120178,
+        "depth_evaluated_pixels": 430012,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 557607,
+        "mae_px": 3.2387423515319824,
+        "rmse_px": 7.386266708374023,
+        "coverage": 1.0,
+        "bad3": 0.23518894131529913,
+        "depth_mae_m": 0.10611659288406372,
+        "depth_rmse_m": 0.25357329845428467,
+        "depth_evaluated_pixels": 557607,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1705851554870605,
+          "rmse_px": 5.772465705871582,
+          "coverage": 1.0,
+          "bad3": 0.1627884803214794,
+          "depth_mae_m": 0.07008551806211472,
+          "depth_rmse_m": 0.20200267434120178,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 127595,
+          "mae_px": 6.838573932647705,
+          "rmse_px": 11.230478286743164,
+          "coverage": 1.0,
+          "bad3": 0.4791880559583056,
+          "depth_mae_m": 0.22754597663879395,
+          "depth_rmse_m": 0.37878531217575073,
+          "depth_evaluated_pixels": 127595
+        }
+      },
+      "refined": {
+        "reference_pixels": 557607,
+        "estimated_pixels": 557607,
+        "mae_px": 3.160355806350708,
+        "rmse_px": 7.267632007598877,
+        "coverage": 1.0,
+        "bad3": 0.2323948587445997,
+        "depth_mae_m": 0.10369476675987244,
+        "depth_rmse_m": 0.2505031228065491,
+        "depth_evaluated_pixels": 557607,
+        "sgbm_valid": {
+          "reference_pixels": 430012,
+          "estimated_pixels": 430012,
+          "mae_px": 2.1634159088134766,
+          "rmse_px": 5.766793251037598,
+          "coverage": 1.0,
+          "bad3": 0.16271406379356856,
+          "depth_mae_m": 0.06990474462509155,
+          "depth_rmse_m": 0.20188432931900024,
+          "depth_evaluated_pixels": 430012
+        },
+        "sgbm_empty": {
+          "reference_pixels": 127595,
+          "estimated_pixels": 127595,
+          "mae_px": 6.520174026489258,
+          "rmse_px": 10.897107124328613,
+          "coverage": 1.0,
+          "bad3": 0.4672283396684823,
+          "depth_mae_m": 0.21757152676582336,
+          "depth_rmse_m": 0.3699680268764496,
+          "depth_evaluated_pixels": 127595
+        }
+      }
+    },
+    "Bicycle1": {
+      "sgbm": {
+        "reference_pixels": 604407,
+        "estimated_pixels": 493431,
+        "mae_px": 2.25990629196167,
+        "rmse_px": 5.658039093017578,
+        "coverage": 0.8163886255453693,
+        "bad3": 0.3153206365909065,
+        "depth_mae_m": 0.0998716801404953,
+        "depth_rmse_m": 0.25164148211479187,
+        "depth_evaluated_pixels": 493431,
+        "sgbm_valid": {
+          "reference_pixels": 493431,
+          "estimated_pixels": 493431,
+          "mae_px": 2.25990629196167,
+          "rmse_px": 5.658039093017578,
+          "coverage": 1.0,
+          "bad3": 0.16133157422213035,
+          "depth_mae_m": 0.0998716801404953,
+          "depth_rmse_m": 0.25164148211479187,
+          "depth_evaluated_pixels": 493431
+        },
+        "sgbm_empty": {
+          "reference_pixels": 110976,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 604407,
+        "estimated_pixels": 604407,
+        "mae_px": 2.820012331008911,
+        "rmse_px": 6.567476272583008,
+        "coverage": 1.0,
+        "bad3": 0.1930172880194968,
+        "depth_mae_m": 0.12562716007232666,
+        "depth_rmse_m": 0.29520371556282043,
+        "depth_evaluated_pixels": 604407,
+        "sgbm_valid": {
+          "reference_pixels": 493431,
+          "estimated_pixels": 493431,
+          "mae_px": 2.25990629196167,
+          "rmse_px": 5.658039093017578,
+          "coverage": 1.0,
+          "bad3": 0.16133157422213035,
+          "depth_mae_m": 0.0998716801404953,
+          "depth_rmse_m": 0.25164148211479187,
+          "depth_evaluated_pixels": 493431
+        },
+        "sgbm_empty": {
+          "reference_pixels": 110976,
+          "estimated_pixels": 110976,
+          "mae_px": 5.310405731201172,
+          "rmse_px": 9.62117862701416,
+          "coverage": 1.0,
+          "bad3": 0.333901023644752,
+          "depth_mae_m": 0.24014343321323395,
+          "depth_rmse_m": 0.4393901228904724,
+          "depth_evaluated_pixels": 110976
+        }
+      },
+      "refined": {
+        "reference_pixels": 604407,
+        "estimated_pixels": 604407,
+        "mae_px": 2.81728196144104,
+        "rmse_px": 6.517348766326904,
+        "coverage": 1.0,
+        "bad3": 0.19477769119153154,
+        "depth_mae_m": 0.1258263885974884,
+        "depth_rmse_m": 0.294283002614975,
+        "depth_evaluated_pixels": 604407,
+        "sgbm_valid": {
+          "reference_pixels": 493431,
+          "estimated_pixels": 493431,
+          "mae_px": 2.2600972652435303,
+          "rmse_px": 5.654416084289551,
+          "coverage": 1.0,
+          "bad3": 0.161319414467271,
+          "depth_mae_m": 0.09988769888877869,
+          "depth_rmse_m": 0.25152406096458435,
+          "depth_evaluated_pixels": 493431
+        },
+        "sgbm_empty": {
+          "reference_pixels": 110976,
+          "estimated_pixels": 110976,
+          "mae_px": 5.294688701629639,
+          "rmse_px": 9.443361282348633,
+          "coverage": 1.0,
+          "bad3": 0.34354274798154555,
+          "depth_mae_m": 0.24115732312202454,
+          "depth_rmse_m": 0.4363144636154175,
+          "depth_evaluated_pixels": 110976
+        }
+      }
+    },
+    "Classroom1": {
+      "sgbm": {
+        "reference_pixels": 580440,
+        "estimated_pixels": 512208,
+        "mae_px": 0.7343115210533142,
+        "rmse_px": 3.6701338291168213,
+        "coverage": 0.8824477982220384,
+        "bad3": 0.14328440493418787,
+        "depth_mae_m": 0.061764247715473175,
+        "depth_rmse_m": 0.3042157292366028,
+        "depth_evaluated_pixels": 512208,
+        "sgbm_valid": {
+          "reference_pixels": 512208,
+          "estimated_pixels": 512208,
+          "mae_px": 0.7343115210533142,
+          "rmse_px": 3.6701338291168213,
+          "coverage": 1.0,
+          "bad3": 0.029160028738325055,
+          "depth_mae_m": 0.061764247715473175,
+          "depth_rmse_m": 0.3042157292366028,
+          "depth_evaluated_pixels": 512208
+        },
+        "sgbm_empty": {
+          "reference_pixels": 68232,
+          "estimated_pixels": 0,
+          "mae_px": null,
+          "rmse_px": null,
+          "coverage": 0.0,
+          "bad3": 1.0,
+          "depth_mae_m": null,
+          "depth_rmse_m": null,
+          "depth_evaluated_pixels": 0
+        }
+      },
+      "filled_seed": {
+        "reference_pixels": 580440,
+        "estimated_pixels": 580440,
+        "mae_px": 1.211050271987915,
+        "rmse_px": 5.216892719268799,
+        "coverage": 1.0,
+        "bad3": 0.05404520708428089,
+        "depth_mae_m": 0.09577557444572449,
+        "depth_rmse_m": 0.38931578397750854,
+        "depth_evaluated_pixels": 580440,
+        "sgbm_valid": {
+          "reference_pixels": 512208,
+          "estimated_pixels": 512208,
+          "mae_px": 0.7343115210533142,
+          "rmse_px": 3.6701338291168213,
+          "coverage": 1.0,
+          "bad3": 0.029160028738325055,
+          "depth_mae_m": 0.061764247715473175,
+          "depth_rmse_m": 0.3042157292366028,
+          "depth_evaluated_pixels": 512208
+        },
+        "sgbm_empty": {
+          "reference_pixels": 68232,
+          "estimated_pixels": 68232,
+          "mae_px": 4.78986120223999,
+          "rmse_px": 11.419540405273438,
+          "coverage": 1.0,
+          "bad3": 0.24085473091804432,
+          "depth_mae_m": 0.3510938584804535,
+          "depth_rmse_m": 0.7711149454116821,
+          "depth_evaluated_pixels": 68232
+        }
+      },
+      "refined": {
+        "reference_pixels": 580440,
+        "estimated_pixels": 580440,
+        "mae_px": 1.2395336627960205,
+        "rmse_px": 5.166778564453125,
+        "coverage": 1.0,
+        "bad3": 0.05392460891737303,
+        "depth_mae_m": 0.09981703758239746,
+        "depth_rmse_m": 0.3863600492477417,
+        "depth_evaluated_pixels": 580440,
+        "sgbm_valid": {
+          "reference_pixels": 512208,
+          "estimated_pixels": 512208,
+          "mae_px": 0.7332829236984253,
+          "rmse_px": 3.6671009063720703,
+          "coverage": 1.0,
+          "bad3": 0.02914245775153844,
+          "depth_mae_m": 0.061711445450782776,
+          "depth_rmse_m": 0.30406680703163147,
+          "depth_evaluated_pixels": 512208
+        },
+        "sgbm_empty": {
+          "reference_pixels": 68232,
+          "estimated_pixels": 68232,
+          "mae_px": 5.039886951446533,
+          "rmse_px": 11.231484413146973,
+          "coverage": 1.0,
+          "bad3": 0.2399607222417634,
+          "depth_mae_m": 0.3858703374862671,
+          "depth_rmse_m": 0.7588115334510803,
+          "depth_evaluated_pixels": 68232
+        }
+      }
+    }
+  },
+  "split_manifest": {
+    "source": "Middlebury 2014 (MiddEval3 half resolution plus additional perfect scenes)",
+    "run": "all 21 non-test scene groups",
+    "scene_groups": 21,
+    "scenes": [
+      {
+        "scene": "Adirondack",
+        "group": "Adirondack",
+        "split": "train",
+        "left": "Adirondack/im0.png",
+        "right": "Adirondack/im1.png",
+        "calibration": "Adirondack/calib.txt",
+        "ground_truth": "Adirondack/disp0GT.pfm"
+      },
+      {
+        "scene": "Jadeplant",
+        "group": "Jadeplant",
+        "split": "validation",
+        "left": "Jadeplant/im0.png",
+        "right": "Jadeplant/im1.png",
+        "calibration": "Jadeplant/calib.txt",
+        "ground_truth": "Jadeplant/disp0GT.pfm"
+      },
+      {
+        "scene": "Pipes",
+        "group": "Pipes",
+        "split": "train",
+        "left": "Pipes/im0.png",
+        "right": "Pipes/im1.png",
+        "calibration": "Pipes/calib.txt",
+        "ground_truth": "Pipes/disp0GT.pfm"
+      },
+      {
+        "scene": "Playroom",
+        "group": "Playroom",
+        "split": "train",
+        "left": "Playroom/im0.png",
+        "right": "Playroom/im1.png",
+        "calibration": "Playroom/calib.txt",
+        "ground_truth": "Playroom/disp0GT.pfm"
+      },
+      {
+        "scene": "Playtable",
+        "group": "Playtable",
+        "split": "train",
+        "left": "Playtable/im0.png",
+        "right": "Playtable/im1.png",
+        "calibration": "Playtable/calib.txt",
+        "ground_truth": "Playtable/disp0GT.pfm"
+      },
+      {
+        "scene": "PlaytableP",
+        "group": "Playtable",
+        "split": "train",
+        "left": "PlaytableP/im0.png",
+        "right": "PlaytableP/im1.png",
+        "calibration": "PlaytableP/calib.txt",
+        "ground_truth": "PlaytableP/disp0GT.pfm"
+      },
+      {
+        "scene": "Recycle",
+        "group": "Recycle",
+        "split": "train",
+        "left": "Recycle/im0.png",
+        "right": "Recycle/im1.png",
+        "calibration": "Recycle/calib.txt",
+        "ground_truth": "Recycle/disp0GT.pfm"
+      },
+      {
+        "scene": "Shelves",
+        "group": "Shelves",
+        "split": "validation",
+        "left": "Shelves/im0.png",
+        "right": "Shelves/im1.png",
+        "calibration": "Shelves/calib.txt",
+        "ground_truth": "Shelves/disp0GT.pfm"
+      },
+      {
+        "scene": "Vintage",
+        "group": "Vintage",
+        "split": "train",
+        "left": "Vintage/im0.png",
+        "right": "Vintage/im1.png",
+        "calibration": "Vintage/calib.txt",
+        "ground_truth": "Vintage/disp0GT.pfm"
+      },
+      {
+        "scene": "Backpack",
+        "group": "Backpack",
+        "split": "train",
+        "left": "Backpack/im0.png",
+        "right": "Backpack/im1.png",
+        "calibration": "Backpack/calib.txt",
+        "ground_truth": "Backpack/disp0GT.pfm"
+      },
+      {
+        "scene": "Bicycle1",
+        "group": "Bicycle1",
+        "split": "validation",
+        "left": "Bicycle1/im0.png",
+        "right": "Bicycle1/im1.png",
+        "calibration": "Bicycle1/calib.txt",
+        "ground_truth": "Bicycle1/disp0GT.pfm"
+      },
+      {
+        "scene": "Cable",
+        "group": "Cable",
+        "split": "train",
+        "left": "Cable/im0.png",
+        "right": "Cable/im1.png",
+        "calibration": "Cable/calib.txt",
+        "ground_truth": "Cable/disp0GT.pfm"
+      },
+      {
+        "scene": "Classroom1",
+        "group": "Classroom1",
+        "split": "validation",
+        "left": "Classroom1/im0.png",
+        "right": "Classroom1/im1.png",
+        "calibration": "Classroom1/calib.txt",
+        "ground_truth": "Classroom1/disp0GT.pfm"
+      },
+      {
+        "scene": "Couch",
+        "group": "Couch",
+        "split": "train",
+        "left": "Couch/im0.png",
+        "right": "Couch/im1.png",
+        "calibration": "Couch/calib.txt",
+        "ground_truth": "Couch/disp0GT.pfm"
+      },
+      {
+        "scene": "Flowers",
+        "group": "Flowers",
+        "split": "train",
+        "left": "Flowers/im0.png",
+        "right": "Flowers/im1.png",
+        "calibration": "Flowers/calib.txt",
+        "ground_truth": "Flowers/disp0GT.pfm"
+      },
+      {
+        "scene": "Mask",
+        "group": "Mask",
+        "split": "train",
+        "left": "Mask/im0.png",
+        "right": "Mask/im1.png",
+        "calibration": "Mask/calib.txt",
+        "ground_truth": "Mask/disp0GT.pfm"
+      },
+      {
+        "scene": "Shopvac",
+        "group": "Shopvac",
+        "split": "train",
+        "left": "Shopvac/im0.png",
+        "right": "Shopvac/im1.png",
+        "calibration": "Shopvac/calib.txt",
+        "ground_truth": "Shopvac/disp0GT.pfm"
+      },
+      {
+        "scene": "Sticks",
+        "group": "Sticks",
+        "split": "train",
+        "left": "Sticks/im0.png",
+        "right": "Sticks/im1.png",
+        "calibration": "Sticks/calib.txt",
+        "ground_truth": "Sticks/disp0GT.pfm"
+      },
+      {
+        "scene": "Storage",
+        "group": "Storage",
+        "split": "train",
+        "left": "Storage/im0.png",
+        "right": "Storage/im1.png",
+        "calibration": "Storage/calib.txt",
+        "ground_truth": "Storage/disp0GT.pfm"
+      },
+      {
+        "scene": "Sword1",
+        "group": "Sword1",
+        "split": "train",
+        "left": "Sword1/im0.png",
+        "right": "Sword1/im1.png",
+        "calibration": "Sword1/calib.txt",
+        "ground_truth": "Sword1/disp0GT.pfm"
+      },
+      {
+        "scene": "Sword2",
+        "group": "Sword2",
+        "split": "train",
+        "left": "Sword2/im0.png",
+        "right": "Sword2/im1.png",
+        "calibration": "Sword2/calib.txt",
+        "ground_truth": "Sword2/disp0GT.pfm"
+      },
+      {
+        "scene": "Umbrella",
+        "group": "Umbrella",
+        "split": "train",
+        "left": "Umbrella/im0.png",
+        "right": "Umbrella/im1.png",
+        "calibration": "Umbrella/calib.txt",
+        "ground_truth": "Umbrella/disp0GT.pfm"
+      }
+    ],
+    "reserved_test": [
+      "Motorcycle",
+      "MotorcycleE",
+      "Piano",
+      "PianoL"
+    ],
+    "non2014_excluded": [
+      "ArtL",
+      "Teddy"
+    ],
+    "unused": []
+  },
+  "onnx_sha256": "630f59f8df82cf2f7d20dfc23c2a534c793a1dcb2183590ad7ceeff74cf76b01",
+  "onnx_parity": {
+    "max_absolute_normalized_error": 5.960464477539063e-08,
+    "mean_absolute_normalized_error": 2.985316716053177e-10,
+    "shape": [
+      1,
+      1,
+      728,
+      960
+    ],
+    "passed": true
+  },
+  "settings": {
+    "working_longest_side": 960,
+    "sgbm_block_size": 5,
+    "sgbm_mode": "SGBM_3WAY",
+    "normalization": "disparity/(numDisparities-1)",
+    "loss": "weighted masked L1",
+    "optimizer": "AdamW"
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "model_sha256": "630f59f8df82cf2f7d20dfc23c2a534c793a1dcb2183590ad7ceeff74cf76b01",
+  "environment": "local static production build",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "metrics": {
+    "motorcycle": {
+      "width": 960,
+      "height": 648,
+      "search": 96,
+      "methods": {
+        "sgbm": {
+          "all": {
+            "reference_pixels": 604546,
+            "estimated_pixels": 513373,
+            "coverage": 0.8491876548682813,
+            "bad3": 0.1978393703704929,
+            "mae_px": 1.2998908770463506,
+            "rmse_px": 5.611050804784892,
+            "depth_mae_m": 0.05311153224680323,
+            "depth_rmse_m": 0.2332642419853956,
+            "depth_evaluated_pixels": 513373
+          },
+          "sgbm_valid": {
+            "reference_pixels": 513373,
+            "estimated_pixels": 513373,
+            "coverage": 1,
+            "bad3": 0.055378837609301616,
+            "mae_px": 1.2998908770463506,
+            "rmse_px": 5.611050804784892,
+            "depth_mae_m": 0.05311153224680323,
+            "depth_rmse_m": 0.2332642419853956,
+            "depth_evaluated_pixels": 513373
+          },
+          "sgbm_empty": {
+            "reference_pixels": 91173,
+            "estimated_pixels": 0,
+            "coverage": 0,
+            "bad3": 1,
+            "mae_px": null,
+            "rmse_px": null,
+            "depth_mae_m": null,
+            "depth_rmse_m": null,
+            "depth_evaluated_pixels": 0
+          },
+          "cpu_time_ms": 1965.7999999523163,
+          "inference_ms": null,
+          "objects": [
+            {
+              "label": "motorcycle",
+              "confidence": 0.8810266256332397,
+              "coverage": 0.9579871151017095,
+              "distance": 2.4135477542877197,
+              "box": [
+                138,
+                89,
+                882,
+                583
+              ]
+            }
+          ]
+        },
+        "filled": {
+          "all": {
+            "reference_pixels": 604546,
+            "estimated_pixels": 604546,
+            "coverage": 1,
+            "bad3": 0.10089389393032126,
+            "mae_px": 2.497270815819051,
+            "rmse_px": 8.494591321549532,
+            "depth_mae_m": 0.10892384659709967,
+            "depth_rmse_m": 0.36186917162691434,
+            "depth_evaluated_pixels": 604546
+          },
+          "sgbm_valid": {
+            "reference_pixels": 513373,
+            "estimated_pixels": 513373,
+            "coverage": 1,
+            "bad3": 0.055378837609301616,
+            "mae_px": 1.2998908583485025,
+            "rmse_px": 5.61105081155268,
+            "depth_mae_m": 0.05311153122369502,
+            "depth_rmse_m": 0.23326424163448586,
+            "depth_evaluated_pixels": 513373
+          },
+          "sgbm_empty": {
+            "reference_pixels": 91173,
+            "estimated_pixels": 91173,
+            "coverage": 1,
+            "bad3": 0.35717811194103516,
+            "mae_px": 9.239426288453798,
+            "rmse_px": 17.3546697203833,
+            "depth_mae_m": 0.4231894271987114,
+            "depth_rmse_m": 0.7496072647123739,
+            "depth_evaluated_pixels": 91173
+          },
+          "cpu_time_ms": 2059.199999809265,
+          "inference_ms": null,
+          "objects": [
+            {
+              "label": "motorcycle",
+              "confidence": 0.8810266256332397,
+              "coverage": 1,
+              "distance": 2.414454936981201,
+              "box": [
+                138,
+                89,
+                882,
+                583
+              ]
+            }
+          ]
+        },
+        "refined": {
+          "all": {
+            "reference_pixels": 604546,
+            "estimated_pixels": 604546,
+            "coverage": 1,
+            "bad3": 0.10071855574265648,
+            "mae_px": 2.5151621746966355,
+            "rmse_px": 8.371024117510082,
+            "depth_mae_m": 0.11006837881141197,
+            "depth_rmse_m": 0.3582506463938378,
+            "depth_evaluated_pixels": 604546
+          },
+          "sgbm_valid": {
+            "reference_pixels": 513373,
+            "estimated_pixels": 513373,
+            "coverage": 1,
+            "bad3": 0.05526780722788304,
+            "mae_px": 1.2987411073891817,
+            "rmse_px": 5.604976070972522,
+            "depth_mae_m": 0.05311715333570451,
+            "depth_rmse_m": 0.23313566465029656,
+            "depth_evaluated_pixels": 513373
+          },
+          "sgbm_empty": {
+            "reference_pixels": 91173,
+            "estimated_pixels": 91173,
+            "coverage": 1,
+            "bad3": 0.35664067212881007,
+            "mae_px": 9.364533508170682,
+            "rmse_px": 16.963179751314122,
+            "depth_mae_m": 0.4307468853445051,
+            "depth_rmse_m": 0.7382211587762331,
+            "depth_evaluated_pixels": 91173
+          },
+          "cpu_time_ms": 2895.899999856949,
+          "inference_ms": 719.7000000476837,
+          "objects": [
+            {
+              "label": "motorcycle",
+              "confidence": 0.8810266256332397,
+              "coverage": 1,
+              "distance": 2.4158244132995605,
+              "box": [
+                138,
+                89,
+                882,
+                583
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "piano": {
+      "width": 960,
+      "height": 653,
+      "search": 96,
+      "methods": {
+        "sgbm": {
+          "all": {
+            "reference_pixels": 590566,
+            "estimated_pixels": 486267,
+            "coverage": 0.8233914583636714,
+            "bad3": 0.29210283016631505,
+            "mae_px": 1.5692425240899956,
+            "rmse_px": 4.186938744293033,
+            "depth_mae_m": 0.04999646688354644,
+            "depth_rmse_m": 0.14025304809772943,
+            "depth_evaluated_pixels": 486267
+          },
+          "sgbm_valid": {
+            "reference_pixels": 486267,
+            "estimated_pixels": 486267,
+            "coverage": 1,
+            "bad3": 0.14026656137471802,
+            "mae_px": 1.5692425240899956,
+            "rmse_px": 4.186938744293033,
+            "depth_mae_m": 0.04999646688354644,
+            "depth_rmse_m": 0.14025304809772943,
+            "depth_evaluated_pixels": 486267
+          },
+          "sgbm_empty": {
+            "reference_pixels": 104299,
+            "estimated_pixels": 0,
+            "coverage": 0,
+            "bad3": 1,
+            "mae_px": null,
+            "rmse_px": null,
+            "depth_mae_m": null,
+            "depth_rmse_m": null,
+            "depth_evaluated_pixels": 0
+          },
+          "cpu_time_ms": 1377.9000000953674,
+          "inference_ms": null,
+          "objects": [
+            {
+              "label": "vase",
+              "confidence": 0.6781737804412842,
+              "coverage": 0.9968671679197995,
+              "distance": 2.1642754077911377,
+              "box": [
+                791,
+                217,
+                899,
+                336
+              ]
+            },
+            {
+              "label": "keyboard",
+              "confidence": 0.5866729021072388,
+              "coverage": 0.9939600840336135,
+              "distance": 2.211045980453491,
+              "box": [
+                155,
+                107,
+                389,
+                254
+              ]
+            },
+            {
+              "label": "bench",
+              "confidence": 0.5587561130523682,
+              "coverage": 0.9883029680951159,
+              "distance": 2.0758216381073,
+              "box": [
+                237,
+                329,
+                586,
+                647
+              ]
+            },
+            {
+              "label": "tv",
+              "confidence": 0.5102298259735107,
+              "coverage": 0.9920573917499359,
+              "distance": 2.678511142730713,
+              "box": [
+                359,
+                71,
+                459,
+                156
+              ]
+            },
+            {
+              "label": "dog",
+              "confidence": 0.4829234778881073,
+              "coverage": 0.9438172043010753,
+              "distance": 2.3278766870498657,
+              "box": [
+                766,
+                373,
+                883,
+                504
+              ]
+            }
+          ]
+        },
+        "filled": {
+          "all": {
+            "reference_pixels": 590566,
+            "estimated_pixels": 590566,
+            "coverage": 1,
+            "bad3": 0.24038634123874386,
+            "mae_px": 2.8700619897979895,
+            "rmse_px": 6.9368290115479265,
+            "depth_mae_m": 0.09135512513448323,
+            "depth_rmse_m": 0.262489013396856,
+            "depth_evaluated_pixels": 590566
+          },
+          "sgbm_valid": {
+            "reference_pixels": 486267,
+            "estimated_pixels": 486267,
+            "coverage": 1,
+            "bad3": 0.14026656137471802,
+            "mae_px": 1.5692425152860998,
+            "rmse_px": 4.186938748693252,
+            "depth_mae_m": 0.049996465829883485,
+            "depth_rmse_m": 0.1402530482363353,
+            "depth_evaluated_pixels": 486267
+          },
+          "sgbm_empty": {
+            "reference_pixels": 104299,
+            "estimated_pixels": 104299,
+            "coverage": 1,
+            "bad3": 0.7071688127402947,
+            "mae_px": 8.934794953800262,
+            "rmse_px": 13.810630713651129,
+            "depth_mae_m": 0.28417913288212543,
+            "depth_rmse_m": 0.5462788132040628,
+            "depth_evaluated_pixels": 104299
+          },
+          "cpu_time_ms": 1476.1000001430511,
+          "inference_ms": null,
+          "objects": [
+            {
+              "label": "vase",
+              "confidence": 0.6781737804412842,
+              "coverage": 1,
+              "distance": 2.1643409729003906,
+              "box": [
+                791,
+                217,
+                899,
+                336
+              ]
+            },
+            {
+              "label": "keyboard",
+              "confidence": 0.5866729021072388,
+              "coverage": 1,
+              "distance": 2.2115455865859985,
+              "box": [
+                155,
+                107,
+                389,
+                254
+              ]
+            },
+            {
+              "label": "bench",
+              "confidence": 0.5587561130523682,
+              "coverage": 1,
+              "distance": 2.0759459733963013,
+              "box": [
+                237,
+                329,
+                586,
+                647
+              ]
+            },
+            {
+              "label": "tv",
+              "confidence": 0.5102298259735107,
+              "coverage": 1,
+              "distance": 2.678459405899048,
+              "box": [
+                359,
+                71,
+                459,
+                156
+              ]
+            },
+            {
+              "label": "dog",
+              "confidence": 0.4829234778881073,
+              "coverage": 1,
+              "distance": 2.328527092933655,
+              "box": [
+                766,
+                373,
+                883,
+                504
+              ]
+            }
+          ]
+        },
+        "refined": {
+          "all": {
+            "reference_pixels": 590566,
+            "estimated_pixels": 590566,
+            "coverage": 1,
+            "bad3": 0.2410501112492084,
+            "mae_px": 2.8367152050076077,
+            "rmse_px": 6.849300061191082,
+            "depth_mae_m": 0.09080538379048886,
+            "depth_rmse_m": 0.261084756898246,
+            "depth_evaluated_pixels": 590566
+          },
+          "sgbm_valid": {
+            "reference_pixels": 486267,
+            "estimated_pixels": 486267,
+            "coverage": 1,
+            "bad3": 0.14016168072273053,
+            "mae_px": 1.5710230540052699,
+            "rmse_px": 4.180404670041624,
+            "depth_mae_m": 0.05004751723967009,
+            "depth_rmse_m": 0.1401028133838738,
+            "depth_evaluated_pixels": 486267
+          },
+          "sgbm_empty": {
+            "reference_pixels": 104299,
+            "estimated_pixels": 104299,
+            "coverage": 1,
+            "bad3": 0.7114162168381288,
+            "mae_px": 8.737676146066041,
+            "rmse_px": 13.5704044185383,
+            "depth_mae_m": 0.28082835135555145,
+            "depth_rmse_m": 0.5426360218171576,
+            "depth_evaluated_pixels": 104299
+          },
+          "cpu_time_ms": 2316.4000000953674,
+          "inference_ms": 734.2000000476837,
+          "objects": [
+            {
+              "label": "vase",
+              "confidence": 0.6781737804412842,
+              "coverage": 1,
+              "distance": 2.164686679840088,
+              "box": [
+                791,
+                217,
+                899,
+                336
+              ]
+            },
+            {
+              "label": "keyboard",
+              "confidence": 0.5866729021072388,
+              "coverage": 1,
+              "distance": 2.211426019668579,
+              "box": [
+                155,
+                107,
+                389,
+                254
+              ]
+            },
+            {
+              "label": "bench",
+              "confidence": 0.5587561130523682,
+              "coverage": 1,
+              "distance": 2.0770446062088013,
+              "box": [
+                237,
+                329,
+                586,
+                647
+              ]
+            },
+            {
+              "label": "tv",
+              "confidence": 0.5102298259735107,
+              "coverage": 1,
+              "distance": 2.6795624494552612,
+              "box": [
+                359,
+                71,
+                459,
+                156
+              ]
+            },
+            {
+              "label": "dog",
+              "confidence": 0.4829234778881073,
+              "coverage": 1,
+              "distance": 2.3293120861053467,
+              "box": [
+                766,
+                373,
+                883,
+                504
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -8,14 +8,20 @@ export function median(values) {
 
 export function triangulate(raw, calibration) {
   const disparity = new Float32Array(raw.length).fill(NaN)
-  const depth = new Float32Array(raw.length).fill(NaN)
+  for (let i = 0; i < raw.length; i++) {
+    if (raw[i] >= 0) disparity[i] = raw[i] / 16
+  }
+  return triangulateDisparity(disparity, calibration)
+}
+
+export function triangulateDisparity(disparity, calibration) {
+  const depth = new Float32Array(disparity.length).fill(NaN)
   const valid = []
   let matched = 0
 
-  for (let i = 0; i < raw.length; i++) {
-    if (raw[i] < 0) continue
-    const shift = raw[i] / 16
-    disparity[i] = shift
+  for (let i = 0; i < disparity.length; i++) {
+    const shift = disparity[i]
+    if (!Number.isFinite(shift) || shift < 0) continue
     matched++
     const denominator = shift + (calibration?.offset ?? 0)
     if (denominator <= 0) continue
@@ -28,7 +34,7 @@ export function triangulate(raw, calibration) {
   if (!calibration && reference) {
     for (let i = 0; i < depth.length; i++) depth[i] /= reference
   }
-  return { disparity, depth, coverage: matched / raw.length, depthCoverage: valid.length / raw.length, reference }
+  return { disparity, depth, coverage: matched / disparity.length, depthCoverage: valid.length / disparity.length, reference }
 }
 
 export function surfaceRange(z, x, y, calibration) {
